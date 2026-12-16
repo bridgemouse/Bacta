@@ -290,4 +290,15 @@ class SettingsViewModelTest {
         assertEquals(false, uiPrefs.flow.value)
         assertEquals(false, vm.content().infoHints)
     }
+
+    @Test
+    fun aHintSettingThatWasSavedOffIsShownOffEvenWhenItArrivesBeforeTheServerValues() = runTest {
+        uiPrefs.flow.value = false
+        val gate = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val standard = settings.loadHandler
+        settings.loadHandler = { gate.await(); standard() }
+        val vm = vm()
+        gate.complete(Unit)
+        assertEquals(false, vm.content().infoHints)
+    }
 }

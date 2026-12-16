@@ -45,7 +45,7 @@ class SettingsViewModel @Inject constructor(
             val values = settings.load().getOrNull()
             val models = settings.models().getOrNull().orEmpty()
             _state.value = if (values == null) SettingsUiState.Error else SettingsUiState.Content(
-                SettingsContent(values = values, targets = targets.targets.first(), servers = serverRows(), models = models),
+                SettingsContent(values = values, targets = targets.targets.first(), servers = serverRows(), models = models, infoHints = uiPrefs.showInfoHints.first()),
             )
         }
     }

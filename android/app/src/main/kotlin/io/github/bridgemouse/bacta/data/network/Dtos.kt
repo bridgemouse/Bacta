@@ -164,3 +164,15 @@ data class LogSourcesDto(val sources: List<String> = emptyList())
 /** The server's sync state: `status` is idle, running, done or error. A start request answers with the same shape (plus `ok`). */
 @Serializable
 data class SyncStateDto(val status: String = "idle", val elapsed: Int? = null)
+
+@Serializable
+data class ChatMessageDto(val role: String, val content: String, val section: String? = null, @SerialName("created_at") val createdAt: String? = null)
+
+@Serializable
+data class ChatRequest(val message: String, val sessionId: String, val section: String? = null)
+
+@Serializable
+data class SkillDto(val label: String, val prompt: String)
+
+@Serializable
+data class SkillsDto(val skills: List<SkillDto> = emptyList())

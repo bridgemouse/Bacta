@@ -46,7 +46,7 @@
     <string name="brand">BACTA·OS</string>
     <string name="nav_all_systems">ALL SYSTEMS</string>
     <string name="cd_all_systems">All systems</string>
-    <string name="cd_ask_mx4">Ask MX-4, not available yet</string>
+    <string name="cd_ask_mx4">Ask MX-4</string>
     <string name="tab_overview">OVERVIEW</string>
     <string name="tab_trends">TRENDS</string>
     <string name="connecting">Connecting to Bacta…</string>
@@ -404,4 +404,22 @@
     <string name="info_close">Close</string>
     <string name="group_display">DISPLAY</string>
     <string name="setting_info_hints">Show a hint on cards that explain themselves</string>
+
+    <!-- MX-4 chat (Ask MX-4) -->
+    <string name="bullet_dot">·</string>
+    <string name="chat_title">MX-4</string>
+    <string name="chat_subtitle">ASK ANYTHING · MEDICAL &amp; PROTOCOL</string>
+    <string name="chat_clear_view">CLEAR VIEW ›</string>
+    <string name="chat_greeting">Standing by, Commander. Ask me about any system, or I can walk your latest readouts. What do you need?</string>
+    <string name="chat_speaker">MX-4</string>
+    <string name="chat_suggested">SUGGESTED</string>
+    <string name="chat_prompt_recovery">How is my recovery trending?</string>
+    <string name="chat_prompt_training">Plan today\'s training</string>
+    <string name="chat_prompt_hrv">Why is my HRV up?</string>
+    <string name="chat_prompt_week">Summarize my week</string>
+    <string name="chat_skill_pill">%1$s ›</string>
+    <string name="chat_input_hint">Message MX-4</string>
+    <string name="cd_chat_send">Send</string>
+    <string name="cd_chat_close">Close</string>
+    <string name="chat_connection_lost">Connection lost during analysis. MX-4 may have completed — try sending another message.</string>
 </resources>

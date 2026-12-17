@@ -17,4 +17,5 @@ abstract class RepositoryModule {
     @Binds @Singleton abstract fun server(impl: DefaultServerRepository): ServerRepository
     @Binds @Singleton abstract fun sync(impl: DefaultSyncRepository): SyncRepository
     @Binds @Singleton abstract fun settings(impl: DefaultSettingsRepository): SettingsRepository
+    @Binds @Singleton abstract fun chat(impl: DefaultChatRepository): ChatRepository
 }

@@ -404,4 +404,7 @@
     <string name="info_close">Close</string>
     <string name="group_display">DISPLAY</string>
     <string name="setting_info_hints">Show a hint on cards that explain themselves</string>
+
+    <!-- MX-4 chat (Ask MX-4) -->
+    <string name="chat_connection_lost">Connection lost during analysis. MX-4 may have completed — try sending another message.</string>
 </resources>

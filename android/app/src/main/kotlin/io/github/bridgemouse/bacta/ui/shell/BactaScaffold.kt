@@ -54,6 +54,7 @@ import io.github.bridgemouse.bacta.ui.designsystem.components.columnCountFor
 import io.github.bridgemouse.bacta.ui.designsystem.bactaTexture
 import io.github.bridgemouse.bacta.ui.designsystem.viz.MX4Sigil
 import io.github.bridgemouse.bacta.ui.designsystem.viz.SigilMood
+import io.github.bridgemouse.bacta.ui.chat.AskSheet
 
 private val ContentMaxWidth = 640.dp
 private val ExpandedContentMaxWidth = 1100.dp
@@ -75,6 +76,7 @@ fun BactaScaffold(
     content: @Composable () -> Unit,
 ) {
     var sheetOpen by rememberSaveable { mutableStateOf(false) }
+    var askOpen by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().background(BactaPalette.Base).bactaTexture(BactaPalette.accent(section))) {
         TopBar(section, onBack, status, onSync)
         androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -82,8 +84,9 @@ fun BactaScaffold(
             val cap = if (columnCountFor(maxWidth.value) == 2) ExpandedContentMaxWidth else ContentMaxWidth
             Box(Modifier.widthIn(max = cap).fillMaxSize()) { content() }
         }
-        Dock(tabs = tabs, tabState = tabState, onNav = { sheetOpen = true })
+        Dock(tabs = tabs, tabState = tabState, onAsk = { askOpen = true }, onNav = { sheetOpen = true })
     }
+    if (askOpen) AskSheet(section = section, onDismiss = { askOpen = false })
     if (sheetOpen) {
         NavSheet(
             current = section,
@@ -219,13 +222,13 @@ private fun BackChevron(onBack: () -> Unit) {
 }
 
 @Composable
-private fun Dock(tabs: Boolean, tabState: SectionTabState, onNav: () -> Unit) {
+private fun Dock(tabs: Boolean, tabState: SectionTabState, onAsk: () -> Unit, onNav: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().background(BactaPalette.Surface).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AskDockButton()
+        AskDockButton(onAsk)
         if (tabs) TabToggle(tabState)
         NavButton(onNav)
     }

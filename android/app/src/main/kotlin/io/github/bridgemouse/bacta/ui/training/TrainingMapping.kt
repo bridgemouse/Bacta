@@ -135,13 +135,23 @@ private fun loadHeadline(s: Summary, series: List<Double>, fmt: Formatters): Hea
     )
 }
 
-/** Fitness age is only ever Garmin's own figure: with none, the card shows a dash rather than falling back to chronological age. */
-private fun fitnessAgeCard(s: Summary, fmt: Formatters): MetricCardModel = MetricCardModel(
-    label = UiText.of(R.string.metric_fitness_age),
-    value = s.fitnessAge?.let { UiText.Literal(fmt.number(it, 0)) },
-    unit = UiText.of(R.string.unit_years),
-    sub = if (s.fitnessAge != null) s.fitnessAgeAchievable?.let { UiText.of(R.string.fitness_achievable, fmt.number(it, 0)) } else null,
-)
+/** Fitness age is only ever Garmin's own figure: with none, the card shows a dash rather than falling back to chronological age, which is used only to say how the two compare. */
+private fun fitnessAgeCard(s: Summary, fmt: Formatters): MetricCardModel {
+    val gap = TrainingRules.fitnessAgeGap(s.fitnessAge, s.chronologicalAge)?.let {
+        when {
+            it > 0 -> UiText.plural(R.plurals.fitness_gap_younger, it, it)
+            it < 0 -> UiText.plural(R.plurals.fitness_gap_older, -it, -it)
+            else -> UiText.of(R.string.fitness_gap_same)
+        }
+    }
+    val achievable = s.fitnessAgeAchievable?.let { UiText.of(R.string.fitness_achievable, fmt.number(it, 0)) }
+    return MetricCardModel(
+        label = UiText.of(R.string.metric_fitness_age),
+        value = s.fitnessAge?.let { UiText.Literal(fmt.number(it, 0)) },
+        unit = UiText.of(R.string.unit_years),
+        sub = if (s.fitnessAge == null) null else if (gap != null && achievable != null) UiText.of(R.string.fitness_sub_pair, gap, achievable) else gap ?: achievable,
+    )
+}
 
 private fun vo2Card(s: Summary, fmt: Formatters): MetricCardModel = MetricCardModel(
     label = UiText.of(R.string.metric_vo2max),

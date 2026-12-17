@@ -8,4 +8,12 @@
         <item quantity="one">%d week</item>
         <item quantity="other">%d weeks</item>
     </plurals>
+    <plurals name="fitness_gap_younger">
+        <item quantity="one">%1$d yr younger than you</item>
+        <item quantity="other">%1$d yrs younger than you</item>
+    </plurals>
+    <plurals name="fitness_gap_older">
+        <item quantity="one">%1$d yr older than you</item>
+        <item quantity="other">%1$d yrs older than you</item>
+    </plurals>
 </resources>

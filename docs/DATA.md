@@ -207,6 +207,7 @@ As of 2026-08-12 (live recon from database). All metrics are in `health_snapshot
 | `calories_active` | 439 | 2025-05-31 → 2026-08-12 | kcal | |
 | `fitness_age` | 439 | 2025-05-31 → 2026-08-12 | years | Garmin-computed fitness age |
 | `fitness_age_achievable` | 63 | 2026-06-11 → 2026-08-12 | years | Best attainable fitness age; added Jun 11, 2026 — no longer sparse |
+| `chronological_age` | — | from Dec 2026 | years | Garmin's own `chronologicalAge` from the same fitness-age response, stored so clients can say how fitness age compares with the person's age (Android Training card); backfilled from `source_json` of existing `fitness_age` rows |
 | `act_duration_s` | 205 | 2025-10-30 → 2026-06-01 | s | Legacy EAV activity duration |
 | `act_distance_m` | 205 | 2025-10-30 → 2026-06-01 | m | Legacy EAV |
 | `act_calories` | 205 | 2025-10-30 → 2026-06-01 | kcal | Legacy EAV |

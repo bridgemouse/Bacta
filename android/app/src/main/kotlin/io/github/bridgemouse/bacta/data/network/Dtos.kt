@@ -59,6 +59,7 @@ data class SummaryDto(
     val vo2max: Double? = null,
     @SerialName("fitness_age") val fitnessAge: Double? = null,
     @SerialName("fitness_age_achievable") val fitnessAgeAchievable: Double? = null,
+    @SerialName("chronological_age") val chronologicalAge: Double? = null,
     @SerialName("training_load_min") val trainingLoadMin: Double? = null,
     @SerialName("training_load_max") val trainingLoadMax: Double? = null,
     @SerialName("intensity_mod_min") val intensityModMin: Double? = null,

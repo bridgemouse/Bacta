@@ -69,6 +69,7 @@ data class Summary(
     val vo2max: Double? = null,
     val fitnessAge: Double? = null,
     val fitnessAgeAchievable: Double? = null,
+    val chronologicalAge: Double? = null,
     val trainingLoadMin: Double? = null,
     val trainingLoadMax: Double? = null,
     val intensityModMin: Double? = null,

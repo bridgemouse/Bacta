@@ -92,4 +92,14 @@ class TrainingRulesTest {
         assertEquals("Improving", label(3.1)); assertEquals("Highly improving", label(4.2)); assertEquals("Overreaching", label(5.0))
         assertNull(label(null))
     }
+
+    @Test
+    fun fitnessAgeGapIsTheDifferenceBetweenTheTwoAgesAsShown() {
+        // Positive = the fitness age is younger than the person's age; both are compared as whole years, as displayed.
+        assertEquals(4, TrainingRules.fitnessAgeGap(fitnessAge = 36.2, chronologicalAge = 40.0))
+        assertEquals(-3, TrainingRules.fitnessAgeGap(fitnessAge = 43.0, chronologicalAge = 40.0))
+        assertEquals(0, TrainingRules.fitnessAgeGap(fitnessAge = 39.6, chronologicalAge = 40.0))
+        assertNull(TrainingRules.fitnessAgeGap(fitnessAge = null, chronologicalAge = 40.0))
+        assertNull(TrainingRules.fitnessAgeGap(fitnessAge = 36.0, chronologicalAge = null))
+    }
 }

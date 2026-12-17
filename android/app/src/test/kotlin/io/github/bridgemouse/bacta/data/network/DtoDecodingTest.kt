@@ -60,6 +60,7 @@ class DtoDecodingTest {
         assertEquals(10000.0, dto.stepsGoal)
         assertEquals(51.0, dto.vo2max)
         assertEquals(31.0, dto.fitnessAgeAchievable)
+        assertEquals(40.0, dto.chronologicalAge)
         assertEquals(480.0, dto.trainingLoadMax)
         assertEquals(30.0, dto.intensityModMin)
         assertEquals(12.0, dto.intensityVigMin)

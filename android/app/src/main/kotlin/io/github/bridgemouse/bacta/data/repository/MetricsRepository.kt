@@ -86,6 +86,7 @@ private fun SummaryDto.toDomain() = Summary(
     vo2max = vo2max,
     fitnessAge = fitnessAge,
     fitnessAgeAchievable = fitnessAgeAchievable,
+    chronologicalAge = chronologicalAge,
     trainingLoadMin = trainingLoadMin,
     trainingLoadMax = trainingLoadMax,
     intensityModMin = intensityModMin,

@@ -33,7 +33,7 @@ private val today = LocalDate.of(2026, 11, 4)
 
 private val synthetic = Summary(
     trainingLoad = 300.0, trainingLoadMin = 200.0, trainingLoadMax = 375.0, trainingStatusN = 7.0, trainingStatusDate = "2026-11-03",
-    vo2max = 48.0, fitnessAge = 36.0, fitnessAgeAchievable = 33.0,
+    vo2max = 48.0, fitnessAge = 36.0, fitnessAgeAchievable = 33.0, chronologicalAge = 40.0,
     steps = 6400.0, stepsGoal = 10000.0, distanceMeters = 5200.0, caloriesTotal = 2300.0, caloriesActive = 520.0, floorsUp = 7.0, floorsGoal = 10.0,
     intensityModMin = 40.0, intensityVigMin = 20.0, hrZoneMinutes = listOf(12.0, 24.0, 18.0, 6.0, 1.0),
 )

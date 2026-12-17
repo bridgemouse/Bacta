@@ -383,6 +383,7 @@ def sync_day(db, c, d):
         if s:
             store(db, d, 'fitness_age',           safe(s, 'fitnessAge'),           'years', s)
             store(db, d, 'fitness_age_achievable', safe(s, 'achievableFitnessAge'), 'years', s)
+            store(db, d, 'chronological_age',      safe(s, 'chronologicalAge'),     'years', s)
         ok.append('fitness_age')
     except Exception as e:
         err.append(f'fitness_age({e})')

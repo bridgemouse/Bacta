@@ -91,6 +91,18 @@ class TrainingMappingTest {
     }
 
     @Test
+    fun fitnessAgeSaysHowItComparesWithGarminsOwnChronologicalAge() {
+        fun sub(s: Summary) = map(s).performance.fitnessAge.sub.s()
+        assertEquals("4 yrs younger than you\nachievable 33", sub(Summary(fitnessAge = 36.2, fitnessAgeAchievable = 33.0, chronologicalAge = 40.0)))
+        assertEquals("1 yr younger than you\nachievable 33", sub(Summary(fitnessAge = 39.0, fitnessAgeAchievable = 33.0, chronologicalAge = 40.0)))
+        assertEquals("3 yrs older than you\nachievable 33", sub(Summary(fitnessAge = 43.0, fitnessAgeAchievable = 33.0, chronologicalAge = 40.0)))
+        assertEquals("same as your age\nachievable 33", sub(Summary(fitnessAge = 39.6, fitnessAgeAchievable = 33.0, chronologicalAge = 40.0)))
+        assertEquals("4 yrs younger than you", sub(Summary(fitnessAge = 36.2, chronologicalAge = 40.0)))
+        assertEquals("achievable 33", sub(Summary(fitnessAge = 36.2, fitnessAgeAchievable = 33.0)))
+        assertNull(sub(Summary(fitnessAge = null, fitnessAgeAchievable = 33.0, chronologicalAge = 40.0)))
+    }
+
+    @Test
     fun fitnessAgeNeverFallsBackToChronologicalAge() {
         val none = map(Summary(fitnessAge = null, fitnessAgeAchievable = 33.0)).performance.fitnessAge
         assertNull(none.value); assertNull(none.sub)

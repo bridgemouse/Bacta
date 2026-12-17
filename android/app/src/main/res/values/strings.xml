@@ -205,6 +205,8 @@
     <string name="load_acute">Acute load</string>
     <string name="load_optimal_range">optimal %1$s–%2$s</string>
     <string name="fitness_achievable">achievable %1$s</string>
+    <string name="fitness_gap_same">same as your age</string>
+    <string name="fitness_sub_pair">%1$s\n%2$s</string>
     <string name="intensity_goal">goal %1$s min</string>
     <string name="goal_met">GOAL MET</string>
     <string name="goal_value">goal %1$s</string>

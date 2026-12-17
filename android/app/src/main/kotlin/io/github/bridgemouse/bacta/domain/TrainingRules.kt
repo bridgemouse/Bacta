@@ -87,4 +87,8 @@ object TrainingRules {
 
     /** Garmin counts vigorous minutes twice toward the weekly intensity goal. */
     fun intensityPoints(moderate: Double, vigorous: Double): Double = moderate + 2 * vigorous
+
+    /** Whole years the fitness age is below (positive) or above (negative) Garmin's own chronological age, compared as shown. */
+    fun fitnessAgeGap(fitnessAge: Double?, chronologicalAge: Double?): Int? =
+        if (fitnessAge == null || chronologicalAge == null) null else Math.round(chronologicalAge).toInt() - Math.round(fitnessAge).toInt()
 }

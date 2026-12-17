@@ -28,6 +28,7 @@ fun createHttpClient(config: ServerConfig, cookieJar: CookieJar, events: Session
         .cookieJar(cookieJar)
         .addInterceptor(BaseUrlInterceptor(config))
         .addInterceptor(UnauthorizedInterceptor(events))
+        .addInterceptor(StreamTimeoutInterceptor())
         .connectTimeout(5, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS)
         .build()

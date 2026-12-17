@@ -1,10 +1,12 @@
 package io.github.bridgemouse.bacta.data.network
 
+import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Streaming
 import retrofit2.http.Path
 import retrofit2.http.Query
 
@@ -77,4 +79,15 @@ interface BactaApi {
 
     @GET("api/logs/sources")
     suspend fun logSources(): LogSourcesDto
+
+    @GET("api/mx4/chat/{sessionId}")
+    suspend fun chatHistory(@Path("sessionId") sessionId: String): List<ChatMessageDto>
+
+    /** Streams server-sent events; a [Response] so a non-2xx status is read as a status, and [Streaming] so the body is read as it arrives. */
+    @Streaming
+    @POST("api/mx4/chat")
+    suspend fun chat(@Body request: ChatRequest): Response<ResponseBody>
+
+    @GET("api/settings/custom-skills")
+    suspend fun customSkills(): SkillsDto
 }

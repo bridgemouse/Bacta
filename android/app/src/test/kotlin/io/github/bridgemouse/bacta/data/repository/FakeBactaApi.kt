@@ -18,6 +18,10 @@ import io.github.bridgemouse.bacta.data.network.SummaryDto
 import io.github.bridgemouse.bacta.data.network.SyncStateDto
 import io.github.bridgemouse.bacta.data.network.TrendDto
 import io.github.bridgemouse.bacta.data.network.VersionDto
+import io.github.bridgemouse.bacta.data.network.ChatMessageDto
+import io.github.bridgemouse.bacta.data.network.ChatRequest
+import io.github.bridgemouse.bacta.data.network.SkillsDto
+import okhttp3.ResponseBody
 import retrofit2.Response
 
 open class FakeBactaApi : BactaApi {
@@ -45,6 +49,13 @@ open class FakeBactaApi : BactaApi {
     var logsHandler: suspend (String?, Int) -> LogsDto = { _, _ -> error("logs not stubbed") }
     var logSourcesHandler: suspend () -> LogSourcesDto = { error("log sources not stubbed") }
 
+    var chatHistoryHandler: suspend (String) -> List<ChatMessageDto> = { error("chat history not stubbed") }
+    var chatHandler: suspend (ChatRequest) -> Response<ResponseBody> = { error("chat not stubbed") }
+    var skillsHandler: suspend () -> SkillsDto = { error("skills not stubbed") }
+
+    override suspend fun chatHistory(sessionId: String) = chatHistoryHandler(sessionId)
+    override suspend fun chat(request: ChatRequest) = chatHandler(request)
+    override suspend fun customSkills() = skillsHandler()
     override suspend fun startSync() = startSyncHandler()
     override suspend fun syncStatus() = syncStatusHandler()
     override suspend fun models() = modelsHandler()
